@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+
+{% block content %}
+
+<!-- ICONS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- <style>
+.table-card {
+    background: #020617;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid #1e293b;
+}
+
+/* Table */
+.table {
+    color: #e5e7eb;
+}
+
+.table thead {
+    background: #0f172a;
+}
+
+.table th {
+    border: none;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.table td {
+    border-color: #1e293b;
+}
+
+/* Hover */
+.table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Badge */
+.badge-role {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.badge-admin { background: #ef4444; }
+.badge-user { background: #3b82f6; }
+
+/* Boutons */
+.btn-action {
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+</style> -->
+
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="text-bold mb-0 text-uppercase text-black">
+            <i class="bi bi-people"></i> Liste des utilisateurs
+        </h4>
+
+        <a href="#" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Ajouter
+        </a>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Date inscription</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        <i class="bi bi-person-circle me-2"></i>
+                        {{ user.nom }} {{ user.prenom }}
+                    </td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>
+                        {% if user.is_superuser %}
+                            <span class="badge badge-role badge-admin">
+                                Admin
+                            </span>
+                        {% else %}
+                            <span class="badge badge-role badge-user">
+                                Utilisateur
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ user.date_joined|date:"d M Y" }}</td>
+
+                    <td class="text-end">
+
+                        <a href="#" class="btn btn-sm btn-outline-info btn-action">
+                            <i class="bi bi-eye"></i>
+                        </a>
+
+                        <a href="#" class="btn btn-sm btn-outline-warning btn-action">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        <a href="#" class="btn btn-sm btn-outline-danger btn-action">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        Aucun utilisateur trouvé
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- PAGINATION -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+
+            <span class="text-muted">
+                Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+            </span>
+
+            <div>
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="btn btn-sm btn-outline-light">«</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-outline-light">‹</a>
+                {% endif %}
+
+                <span class="btn btn-sm btn-primary">
+                    {{ page_obj.number }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-sm btn-outline-light">›</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-sm btn-outline-light">»</a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

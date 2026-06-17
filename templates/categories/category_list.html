@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Categories - EZShop{% endblock %}
+
+{% block content %}
+<div class="container-lg py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-6">Shop by Category</h1>
+            <p class="text-muted">Browse all categories and find products that fit your style.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for category in categories %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}">
+                    {% else %}
+                        <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 220px;">
+                            <i class="bi bi-tags fs-1"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted">{{ category.description|truncatechars:120 }}</p>
+                        <a href="{% url 'categories:category_products' category.slug %}" class="btn btn-outline-primary btn-sm">
+                            View Products
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">No categories are available at the moment. Please check back later.</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
